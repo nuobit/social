@@ -23,11 +23,11 @@ class MailActivityMixin(models.AbstractModel):
             return super()._search_my_activity_date_deadline(operator, operand)
         activity_ids = self.env["mail.activity"]._search(
             [
-                "|",
-                ("user_id", "=", self.env.user.id),
-                "&",
                 ("date_deadline", operator, operand),
                 ("res_model", "=", self._name),
+                "|",
+                ("user_id", "=", self.env.user.id),
+                ("team_id", "in", self.env.user.activity_team_ids.ids),
             ]
         )
         return [("activity_ids", "in", activity_ids)]
